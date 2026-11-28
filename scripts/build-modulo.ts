@@ -1,8 +1,8 @@
 /**
  * Genera modulo/ (bonus PRD 9.4) a partir de las MISMAS fuentes que usa la app:
  *   agent/prompt.md                  → modulo/agent.md (frontmatter + system prompt)
- *   src/knowledge/ordenes-compra.md  → modulo/skill/ordenes-compra/SKILL.md
- *   src/tools/oc.ts                  → modulo/tools/oc.ts (re-export, no copia)
+ *   src/knowledge/contratos.md  → modulo/skill/contratos/SKILL.md
+ *   src/tools/contratos.ts                  → modulo/tools/contratos.ts (re-export, no copia)
  *   npx tsx scripts/build-modulo.ts           genera
  *   npx tsx scripts/build-modulo.ts --check   falla si modulo/ quedó desactualizado (lo usa demo.ts)
  */
@@ -15,7 +15,7 @@ const leer = (p: string) => readFileSync(join(root, p), "utf8").replace(/\r\n/g,
 export function piezasModulo(): Record<string, string> {
   return {
     "modulo/agent.md": `---
-description: Agente de órdenes de compra — lee el paquete de una solicitud, aplica RC1–RC10, construye la OC, genera la evidencia y la crea en SAP con confirmación humana.
+description: Agente de contratos vigentes — lee el buzón, extrae datos del contrato con confianza, clasifica (nuevo/actualización/duplicado/rechazado), registra en el maestro y genera alertas.
 mode: primary
 permission:
   edit: deny
@@ -23,18 +23,18 @@ permission:
 ---
 
 ${leer("agent/prompt.md")}`,
-    "modulo/skill/ordenes-compra/SKILL.md": `---
-name: ordenes-compra
-description: Conocimiento del proceso de órdenes de compra de Periferia (reglas de control RC1–RC10, datos SAP, OC retroactivas). Úsalo al validar o crear una OC.
+    "modulo/skill/contratos/SKILL.md": `---
+name: contratos
+description: Conocimiento del proceso de registro de contratos vigentes de Periferia (esquema del maestro, reglas RN1–RN7, pólizas y alertas). Úsalo al clasificar o registrar un contrato.
 ---
 
-${leer("src/knowledge/ordenes-compra.md")}`,
-    "modulo/tools/oc.ts": `/**
+${leer("src/knowledge/contratos.md")}`,
+    "modulo/tools/contratos.ts": `/**
  * Herramientas del agente, importables sin el servidor.
- * Es un re-export de src/tools/oc.ts: la app y el módulo usan exactamente el mismo código.
+ * Es un re-export de src/tools/contratos.ts: la app y el módulo usan exactamente el mismo código.
  * Cada export es { description, args (zod), execute(args, ctx) → string JSON }.
  */
-export * from "../../src/tools/oc.js";
+export * from "../../src/tools/contratos.js";
 `,
   };
 }

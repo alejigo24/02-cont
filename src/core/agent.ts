@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { executeTool, type AnyTool, type ToolResult } from "./tool.js";
 import { pendientesDe, procesarMensajeUsuario } from "./confirmaciones.js";
-import { registrarLog } from "../domain/orden.js";
+import { registrarLog } from "./log.js";
 import { availableProviders, createProvider, defaultProvider, LLMError, type LLMProvider, type ProviderId, type ToolCall, type ToolOutcome } from "../llm/index.js";
 
 /** Eventos que el backend devuelve al front para pintar el ciclo del agente. */
@@ -17,7 +17,7 @@ export type AgentEvent =
 
 interface Session { id: string; provider: ProviderId; history: unknown[]; events: AgentEvent[]; usage: { input: number; output: number; cacheRead: number } }
 
-export interface AgentConfig { promptPath: string; knowledgePaths?: string[]; tools: AnyTool[]; directory?: string }
+export interface AgentConfig { promptPath: string; knowledgePaths?: string[]; tools: AnyTool[]; directory?: string; /** Herramienta con efecto que exige confirmación (p. ej. contratos_registrar). */ herramientaConfirmacion: string }
 
 const num = (v: string | undefined, d: number) => (Number(v) > 0 ? Number(v) : d);
 
@@ -81,7 +81,7 @@ export class Agent {
     const confirmados = procesarMensajeUsuario(sessionId, text);
     const p = this.provider(s.provider);
     const mark = s.history.length;
-    p.pushUser(s.history, confirmados.length ? `${text}\n\n[Sistema: el usuario confirmó ${confirmados.join(", ")}. Ya puedes llamar oc_crear con confirmado=true para esos casos.]` : text);
+    p.pushUser(s.history, confirmados.length ? `${text}\n\n[Sistema: el usuario confirmó ${confirmados.join(", ")}. Ya puedes llamar ${this.cfg.herramientaConfirmacion} con confirmado=true para esos casos.]` : text);
     const events = await this.loop(s);
     // Si el primer paso falló por la API, se deshace el mensaje para poder reintentar limpio (CA5: la sesión no muere).
     if (events.length && events.every((e) => e.type === "error") && s.history.length === mark + 1) s.history.length = mark;
@@ -89,7 +89,7 @@ export class Agent {
     const yaMostrados = new Set(events.flatMap((e) => (e.type === "confirmation_required" ? [e.caso] : [])));
     for (const caso of pendientesDe(sessionId)) {
       if (yaMostrados.has(caso)) continue;
-      events.push({ type: "confirmation_required", id: `pend-${caso}`, name: "oc_crear", caso, summary: resumenConfirmaciones(events, caso) });
+      events.push({ type: "confirmation_required", id: `pend-${caso}`, name: this.cfg.herramientaConfirmacion, caso, summary: resumenConfirmaciones(events, caso) });
     }
     return this.emit(s, events);
   }
@@ -123,7 +123,7 @@ export class Agent {
         events.push({ type: "tool_call", id: tc.id, name: tc.name, input: tc.input });
         const r = await executeTool(this.cfg.tools, tc.name, tc.input, ctx);
         events.push({ type: "tool_result", id: tc.id, name: tc.name, ok: r.ok, output: r.ok ? r.data : r });
-        registrarLog(this.directory, { sessionId: s.id, herramienta: tc.name, args: tc.input, ok: r.ok, resumen: r.ok ? "ok" : String(r.error).slice(0, 200) });
+        registrarLog(this.directory, { sessionId: s.id, herramienta: tc.name, args: tc.input, mensaje_id: idDe(tc.input), ok: r.ok, resumen: r.ok ? "ok" : String(r.error).slice(0, 200) });
         const conf = pideConfirmacion(r);
         if (conf) events.push({ type: "confirmation_required", id: tc.id, name: tc.name, caso: conf.caso, summary: conf.resumen });
         done.push(outcome(tc, r));
@@ -136,15 +136,22 @@ export class Agent {
   }
 }
 
-/** Toma las confirmaciones del último oc_validar / oc_construir_payload del caso en este turno. */
+/** Identificador del caso en los argumentos de una herramienta (mensaje_id, caso…). */
+function idDe(input: unknown): string | undefined {
+  const o = (input ?? {}) as Record<string, unknown>;
+  const v = o.mensaje_id ?? o.caso;
+  return typeof v === "string" ? v : undefined;
+}
+
+/** Toma las confirmaciones del último resultado de herramienta del caso en este turno. */
 function resumenConfirmaciones(events: AgentEvent[], caso: string): string {
   const llamadas = new Map(events.flatMap((e) => (e.type === "tool_call" ? [[e.id, e.input] as const] : [])));
   for (const e of [...events].reverse()) {
     if (e.type !== "tool_result" || !e.ok) continue;
-    const input = llamadas.get(e.id) as { caso?: string } | undefined;
-    if (!input?.caso || !input.caso.toLowerCase().includes(caso.replace("sol-", ""))) continue;
-    const out = e.output as { confirmaciones?: { codigo: string; detalle: string }[]; confirmaciones_pendientes?: { codigo: string; detalle: string }[] };
-    const lista = out.confirmaciones ?? out.confirmaciones_pendientes;
+    const id = idDe(llamadas.get(e.id));
+    if (!id || id.toLowerCase() !== caso.toLowerCase()) continue;
+    const out = e.output as { confirmaciones?: { codigo: string; detalle: string }[] };
+    const lista = out.confirmaciones;
     if (lista?.length) return lista.map((c) => `${c.codigo}: ${c.detalle}`).join("\n");
   }
   return "El caso tiene excepciones que requieren tu confirmación antes de crear la OC.";

@@ -1,8 +1,8 @@
 /**
  * CA3 · Confirmación humana con doble barrera.
- * 1. oc_crear sin confirmación devuelve `requiere_confirmacion` y el caso queda PENDIENTE en la sesión.
+ * 1. La herramienta con efecto, sin confirmación, devuelve `requiere_confirmacion` y el caso queda PENDIENTE en la sesión.
  * 2. Solo un mensaje del USUARIO (no del modelo) que confirme pasa el caso a CONFIRMADO.
- * 3. oc_crear con confirmado=true verifica aquí que el usuario de verdad confirmó.
+ * 3. Con confirmado=true, la herramienta verifica aquí que el usuario de verdad confirmó.
  * Así el modelo no puede "auto-confirmarse" pasando confirmado=true por su cuenta.
  */
 const pendientes = new Map<string, Set<string>>();
@@ -39,7 +39,7 @@ export function procesarMensajeUsuario(sessionId: string, texto: string): string
   if (!pend?.size) return [];
   if (NO.test(texto)) { pend.clear(); return []; }
   if (!SI.test(texto)) return [];
-  const mencionados = [...pend].filter((c) => texto.toLowerCase().includes(c) || texto.includes(c.replace("sol-", "")));
+  const mencionados = [...pend].filter((c) => texto.toLowerCase().includes(c) || texto.includes(c.replace(/^[a-z]+-/, "")));
   const elegidos = mencionados.length ? mencionados : [...pend];
   for (const c of elegidos) { set(confirmados, sessionId).add(c); pend.delete(c); }
   return elegidos;
