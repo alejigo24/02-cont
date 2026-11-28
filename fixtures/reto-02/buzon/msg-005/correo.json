@@ -1,0 +1,10 @@
+{
+  "de": "carolina.mejia@periferiaitgroup.com",
+  "para": "contratos@periferiaitgroup.com",
+  "asunto": "contrato nuevo cliente",
+  "fecha": "2026-05-29T17:05:00-05:00",
+  "cuerpo": "Hola, adjunto el contrato del nuevo cliente. Saludos.",
+  "adjuntos": [
+    "contrato.txt"
+  ]
+}

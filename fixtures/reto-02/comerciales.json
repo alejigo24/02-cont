@@ -1,0 +1,22 @@
+[
+  {
+    "email": "diana.castro@periferiaitgroup.com",
+    "nombre": "Diana Castro",
+    "region": "Andina"
+  },
+  {
+    "email": "felipe.morales@periferiaitgroup.com",
+    "nombre": "Felipe Morales",
+    "region": "Caribe"
+  },
+  {
+    "email": "valentina.rios@periferiaitgroup.com",
+    "nombre": "Valentina Ríos",
+    "region": "Centroamérica"
+  },
+  {
+    "email": "santiago.herrera@periferiaitgroup.com",
+    "nombre": "Santiago Herrera",
+    "region": "Andina"
+  }
+]

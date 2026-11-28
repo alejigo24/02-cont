@@ -1,0 +1,8 @@
+numero_contrato,cliente,nit_cliente,pais,objeto,fecha_inicio,fecha_fin,valor,moneda,comercial_email,region,estado,renovacion_automatica,ruta_documento,fecha_registro
+PER-2024-015,Banco Andino S.A.,860002964-4,CO,Fábrica de software y mantenimiento evolutivo,2024-07-01,2026-06-30,1850000000,COP,diana.castro@periferiaitgroup.com,Andina,VIGENTE,NO,/Contratos/Banco Andino/PER-2024-015,2024-06-25
+PER-2025-003,Seguros del Pacífico S.A.,890903407-9,CO,Pruebas automatizadas y QA,2025-02-01,2026-07-31,640000000,COP,felipe.morales@periferiaitgroup.com,Caribe,VIGENTE,SI,/Contratos/Seguros del Pacifico/PER-2025-003,2025-01-28
+PER-2025-021,Retail Express S.A.S.,901234567-1,CO,Soporte aplicaciones e-commerce,2025-06-01,2026-05-31,420000000,COP,santiago.herrera@periferiaitgroup.com,Andina,VIGENTE,NO,/Contratos/Retail Express/PER-2025-021,2025-05-20
+PER-2025-030,Cooperativa Agro Sula,08019012345678,HN,Implementación ERP agrícola,2025-09-01,2026-08-31,185000,USD,valentina.rios@periferiaitgroup.com,Centroamérica,VIGENTE,NO,/Contratos/Agro Sula/PER-2025-030,2025-08-20
+PER-2023-044,Energía Caribe E.S.P.,800123987-2,CO,Mesa de servicio TI,2023-03-01,2026-02-28,980000000,COP,felipe.morales@periferiaitgroup.com,Caribe,VENCIDO,NO,/Contratos/Energia Caribe/PER-2023-044,2023-02-20
+PER-2026-002,Logística Istmo Corp.,155612345-2-2019,PA,Integración WMS y analítica,2026-01-15,2027-01-14,320000,USD,valentina.rios@periferiaitgroup.com,Centroamérica,VIGENTE,SI,/Contratos/Logistica Istmo/PER-2026-002,2026-01-10
+PER-2025-012,Universidad del Norte Andino,890101234-5,CO,Licenciamiento y soporte plataforma académica,2025-04-01,2026-09-30,275000000,COP,diana.castro@periferiaitgroup.com,Andina,VIGENTE,NO,/Contratos/U Norte Andino/PER-2025-012,2025-03-25
