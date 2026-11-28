@@ -162,7 +162,7 @@ async function call(path, body) {
   } catch (err) { t.remove(); render([{ type: "error", message: String(err) }]); }
   busy = false; $("send").disabled = false; $("input").focus();
 }
-// CA3: la confirmación viaja como mensaje del usuario; el servidor la registra y solo entonces oc_crear acepta confirmado=true.
+// CA3/RN4: la confirmación viaja como mensaje del usuario; el servidor la registra y solo entonces la herramienta con efecto acepta confirmado=true.
 async function decide(card, approved) {
   const comment = card.querySelector("input").value.trim();
   document.querySelectorAll('.confirm[data-pending="1"]').forEach((c) => {
