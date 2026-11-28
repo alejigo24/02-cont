@@ -4,7 +4,7 @@ Agente conversacional que atiende el buzón único de contratos: clasifica cada 
 
 ## Link de prueba
 
-- **URL:** <<URL_RAILWAY>>
+- **URL:** https://02-cont-production.up.railway.app
 - **Código de acceso:** `<<CODIGO_DE_ACCESO>>`
 - Prompts sugeridos: `Procesa todos los mensajes del buzón y dime qué quedó registrado`, luego `Procesa el msg-006` y `confirmo`, y `Genera las alertas con fecha 2026-09-01`.
 

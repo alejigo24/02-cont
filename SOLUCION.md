@@ -1,6 +1,6 @@
 # SOLUCIÓN — Reto 02 · Agente conversacional "Registro de Contratos Vigentes"
 
-- **Link de prueba:** `<<URL_RAILWAY>>` (código de acceso en el [README](README.md))
+- **Link de prueba:** https://02-cont-production.up.railway.app (código de acceso en el [README](README.md))
 - **Repositorio:** https://github.com/alejigo24/02-cont
 - **Verificación sin modelo:** `npm install && npm run demo`
 
