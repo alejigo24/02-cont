@@ -123,6 +123,7 @@ Supuestos por mensaje procesado en chat: ~4 llamadas, ~7.000 tokens de entrada p
 
 ## 9. Consideraciones de producción
 
+- **Protección del despliegue público:** las keys solo viven en variables del servidor (nunca llegan al navegador ni al repositorio). Para que un tercero no agote la cuota usando el chat: límite de mensajes por IP y global por hora (`RATE_LIMIT_PER_HOUR`, `RATE_LIMIT_GLOBAL_PER_HOUR`), límite de sesiones nuevas, mensajes de máximo 4.000 caracteres y código de acceso opcional (`ACCESS_CODE`) que entrega una cookie HttpOnly firmada con HMAC y también protege los archivos de `/out`. Implementado en `src/core/guard.ts`.
 - **Ingesta real:** Microsoft Graph (suscripción a `/users/{buzón}/messages` con webhooks) y adjuntos PDF/Word → texto (Document Intelligence o Claude con PDF), manteniendo el extractor determinista como validación cruzada.
 - **SharePoint real:** Graph `/sites/{id}/lists/{list}/items` (con `If-Match`/ETag para evitar escrituras concurrentes) y `/drives/{id}/root:/Contratos/...:/content` para documentos. Autenticación con aplicación de Entra ID (`Sites.Selected`).
 - **Idempotencia:** `internetMessageId` del correo como clave de procesamiento.
