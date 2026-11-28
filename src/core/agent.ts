@@ -154,7 +154,7 @@ function resumenConfirmaciones(events: AgentEvent[], caso: string): string {
     const lista = out.confirmaciones;
     if (lista?.length) return lista.map((c) => `${c.codigo}: ${c.detalle}`).join("\n");
   }
-  return "El caso tiene excepciones que requieren tu confirmación antes de crear la OC.";
+  return "Se requiere tu confirmación explícita antes de continuar con el registro del contrato.";
 }
 
 function pideConfirmacion(r: ToolResult): { caso: string; resumen: string } | null {

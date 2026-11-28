@@ -1,7 +1,7 @@
 /**
  * Genera modulo/ (bonus PRD 9.4) a partir de las MISMAS fuentes que usa la app:
  *   agent/prompt.md                  → modulo/agent.md (frontmatter + system prompt)
- *   src/knowledge/contratos.md  → modulo/skill/contratos/SKILL.md
+ *   src/knowledge/registro-contratos.md  → modulo/skill/registro-contratos/SKILL.md
  *   src/tools/contratos.ts                  → modulo/tools/contratos.ts (re-export, no copia)
  *   npx tsx scripts/build-modulo.ts           genera
  *   npx tsx scripts/build-modulo.ts --check   falla si modulo/ quedó desactualizado (lo usa demo.ts)
@@ -23,12 +23,12 @@ permission:
 ---
 
 ${leer("agent/prompt.md")}`,
-    "modulo/skill/contratos/SKILL.md": `---
-name: contratos
+    "modulo/skill/registro-contratos/SKILL.md": `---
+name: registro-contratos
 description: Conocimiento del proceso de registro de contratos vigentes de Periferia (esquema del maestro, reglas RN1–RN7, pólizas y alertas). Úsalo al clasificar o registrar un contrato.
 ---
 
-${leer("src/knowledge/contratos.md")}`,
+${leer("src/knowledge/registro-contratos.md")}`,
     "modulo/tools/contratos.ts": `/**
  * Herramientas del agente, importables sin el servidor.
  * Es un re-export de src/tools/contratos.ts: la app y el módulo usan exactamente el mismo código.

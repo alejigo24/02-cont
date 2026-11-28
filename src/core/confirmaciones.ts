@@ -28,7 +28,7 @@ export function pendientesDe(sessionId: string): string[] {
 
 // Confirmación explícita: el mensaje EMPIEZA afirmando ("sí", "confirmo", "procede"…) o contiene "confirmo" / "confirmado".
 // Una pregunta ("¿qué monto fue aprobado?") o un "ok, muéstrame…" no confirma nada.
-const SI_INICIO = /^\s*(s[ií]|confirmo|confirmado|apruebo|procede|proceder|adelante|cr[eé]ala|cr[eé]alas|reg[ií]stralo|env[ií]alo|dale)(?![a-záéíóúñ])/i;
+const SI_INICIO = /^\s*(s[ií]|confirmo|confirmado|apruebo|procede|proceder|adelante|cr[eé]ala|cr[eé]alas|reg[ií]stralo|registra|env[ií]a|env[ií]alo|enviar|dale)(?![a-záéíóúñ])/i;
 const SI_EXPLICITO = /\b(confirmo|confirmado)\b/i;
 // Negación al inicio del mensaje ("no", "no confirmo", "rechazo…"); "sí, no hay problema" sigue siendo un sí.
 const NO = /^\s*(no\b|no confirmo|rechaz|cancel|detente|espera)/i;

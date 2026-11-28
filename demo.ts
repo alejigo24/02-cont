@@ -10,13 +10,19 @@ import { join } from "node:path";
 import { executeTool, type ToolResult } from "./src/core/tool.js";
 import { confirmarComoUsuario } from "./src/core/confirmaciones.js";
 import { tools } from "./src/tools/index.js";
+import { registrarLog } from "./src/core/log.js";
 
 const directory = process.cwd();
 const outDir = join(directory, process.env.OUT_DIR ?? "out");
 rmSync(outDir, { recursive: true, force: true }); // determinismo: out/ se limpia al inicio
 
 const ctx = { directory, sessionId: "demo" };
-const call = (name: string, args: Record<string, unknown>) => executeTool(tools, `contratos_${name}`, args, ctx);
+process.env.FECHA_REGISTRO ??= "2026-09-01"; // determinismo de fecha_registro y coherencia con las alertas
+const call = async (name: string, args: Record<string, unknown>) => {
+  const r = await executeTool(tools, `contratos_${name}`, args, ctx);
+  registrarLog(directory, { sessionId: "demo", herramienta: `contratos_${name}`, args, mensaje_id: typeof args.mensaje_id === "string" ? args.mensaje_id : undefined, ok: r.ok, resumen: r.ok ? "ok" : String(r.error).slice(0, 200) }); // RN7
+  return r;
+};
 interface Validacion { clasificacion: string; motivo: string; requiere_revision: string[]; avisos: string[]; diferencias?: Record<string, { antes: string; despues: string }> }
 const resumen: { mensaje: string; clasificacion: string; revision: string; accion: string }[] = [];
 

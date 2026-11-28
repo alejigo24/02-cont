@@ -37,7 +37,7 @@ Desde el 2026-05-30 los contratos firmados no llegan de forma confiable al maest
 | Qué | Dónde |
 |---|---|
 | **Comportamiento** | `agent/prompt.md` |
-| **Conocimiento** (esquema del maestro, RN1–RN7, alertas) | `src/knowledge/contratos.md` (se concatena al system prompt) |
+| **Conocimiento** (esquema del maestro, RN1–RN7, alertas) | `src/knowledge/registro-contratos.md` (se concatena al system prompt) |
 | **Ejecución** (lo único que produce valores) | `src/tools/contratos.ts` → `src/domain/*` |
 
 API: `POST /api/session`, `POST /api/chat` → `{ reply, toolCalls[], needsConfirmation, events[] }`, `GET /api/sessions/:id`, `GET /api/health` → `{ ok, provider, model }`.

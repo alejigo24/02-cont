@@ -1,5 +1,5 @@
 ---
-name: contratos
+name: registro-contratos
 description: Conocimiento del proceso de registro de contratos vigentes de Periferia (esquema del maestro, reglas RN1–RN7, pólizas y alertas). Úsalo al clasificar o registrar un contrato.
 ---
 

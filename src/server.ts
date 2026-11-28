@@ -8,7 +8,7 @@ import { tools, APP } from "./tools/index.js";
 const OUT_DIR = process.env.OUT_DIR ?? "out";
 import { guardConfig, isAuthorized, login, rateLimitLogin, rateLimitMessages, rateLimitSessions, requireAccess } from "./core/guard.js";
 
-const agent = new Agent({ promptPath: "agent/prompt.md", knowledgePaths: ["src/knowledge/contratos.md"], tools, herramientaConfirmacion: "contratos_registrar" });
+const agent = new Agent({ promptPath: "agent/prompt.md", knowledgePaths: ["src/knowledge/registro-contratos.md"], tools, herramientaConfirmacion: "contratos_registrar" });
 const app = new Hono();
 
 const STARTED_AT = new Date().toISOString();

@@ -12,7 +12,7 @@ const mensaje_id = z.string().describe('Carpeta del mensaje en fixtures/reto-02/
 const contratoOpcional = z.record(z.string(), z.unknown()).optional()
   .describe("Contrato de contratos_extraer. Al registrar con confirmado=true, los campos en revisión que el usuario corrigió (p. ej. { fecha_fin: \"2027-08-31\" }) reemplazan los extraídos");
 
-const hoyIso = () => new Date().toISOString().slice(0, 10);
+const hoyIso = () => process.env.FECHA_REGISTRO ?? new Date().toISOString().slice(0, 10);
 
 /** Extrae + clasifica desde fixtures (fuente de verdad). */
 function evaluar(directory: string, id: string) {
@@ -36,6 +36,8 @@ function aplicarCorrecciones(c: Contrato, correcciones: Record<string, unknown> 
     const raw = correcciones[k];
     const valor = raw && typeof raw === "object" && "valor" in (raw as Record<string, unknown>) ? (raw as { valor: unknown }).valor : raw;
     if (valor === null || valor === undefined) continue;
+    if (k === "valor" && !Number.isFinite(Number(valor))) throw new Error(`Corrección inválida: valor "${String(valor)}" no es numérico.`);
+    if ((k === "fecha_inicio" || k === "fecha_fin") && !/^\d{4}-\d{2}-\d{2}$/.test(String(valor))) throw new Error(`Corrección inválida: ${k} "${String(valor)}" debe tener formato YYYY-MM-DD.`);
     const campo = out[k as keyof Contrato];
     if (campo && typeof campo === "object" && "confianza" in campo) {
       (campo as { valor: unknown; confianza: number; fuente: string }).valor = k === "valor" ? Number(valor) : valor;
@@ -99,7 +101,9 @@ export const registrar = tool({
       return errJson(`requiere revisión: ${v.requiere_revision.join(", ")}. ${confirmado ? "El usuario todavía no ha confirmado en el chat." : "Pregunta al usuario y espera su confirmación."}`,
         { requiere_confirmacion: true, caso: id, requiere_revision: v.requiere_revision, confirmaciones: v.confirmaciones });
     }
-    const final = confirmadoReal ? aplicarCorrecciones(r.contrato, contrato, v.requiere_revision) : r.contrato;
+    let final: Contrato;
+    try { final = confirmadoReal ? aplicarCorrecciones(r.contrato, contrato, v.requiere_revision) : r.contrato; }
+    catch (e) { return errJson(e instanceof Error ? e.message : String(e)); }
     const v2 = confirmadoReal ? { ...v, requiere_revision: [] } : v;
     const res = registrarContrato(ctx.directory, id, final, v2, hoyIso());
     return okJson({ id_contrato: res.id_contrato, accion: res.accion, ruta_archivo: res.ruta_archivo, fila: res.fila, confirmado: confirmadoReal || undefined });

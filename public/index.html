@@ -138,7 +138,7 @@ function render(events) {
     } else if (e.type === "confirmation_required") {
       const c = add(div("confirm", `<h3>✋ Confirmación humana requerida · ${esc(e.caso || e.name)}</h3>
         <div>${md(e.summary.split(String.fromCharCode(10)).map((x) => "- " + x).join(String.fromCharCode(10)))}</div>
-        <p style="font-size:13px;margin:6px 0 0">La OC no se crea hasta que respondas. Tu respuesta se envía como mensaje al agente.</p>
+        <p style="font-size:13px;margin:6px 0 0">No se hace el registro del contrato hasta que respondas. Tu respuesta se envía como mensaje al agente.</p>
         <div class="actions"><input placeholder="Comentario (opcional)"/><button class="primary">Confirmo</button><button class="danger">No confirmo</button></div>`));
       c.dataset.pending = "1"; c.dataset.caso = e.caso || "";
     }
@@ -171,7 +171,7 @@ async function decide(card, approved) {
     c.querySelector("h3").insertAdjacentText("beforeend", approved ? " → CONFIRMADA" : " → NO CONFIRMADA");
   });
   const caso = card.dataset.caso ? ` de ${card.dataset.caso}` : "";
-  await send((approved ? `Confirmo, crea la OC${caso}.` : `No confirmo la OC${caso}.`) + (comment ? ` ${comment}` : ""));
+  await send((approved ? `Confirmo el registro${caso}.` : `No confirmo${caso}.`) + (comment ? ` ${comment}` : ""));
 }
 async function send(text) {
   if (busy || !text.trim()) return;

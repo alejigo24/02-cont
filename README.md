@@ -60,7 +60,7 @@ Las claves solo se leen de variables de entorno del backend: nunca aparecen en e
 
 ```
 agent/prompt.md                 comportamiento (system prompt)
-src/knowledge/contratos.md      conocimiento del proceso
+src/knowledge/registro-contratos.md      conocimiento del proceso
 src/tools/contratos.ts          herramientas contratos_*
 src/domain/extraccion.ts        buzón y extracción con confianza
 src/domain/maestro.ts           RN1–RN7, maestro SharePoint, historial, alertas
