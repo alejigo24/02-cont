@@ -1,10 +1,11 @@
 {
-  "de": "santiago.herrera@periferiaitgroup.com",
-  "para": "contratos@periferiaitgroup.com",
-  "asunto": "RV: Contrato Universidad del Norte Andino",
-  "fecha": "2026-05-28T09:00:00-05:00",
-  "cuerpo": "Reenvío el contrato de la Universidad por si no quedó registrado.",
+  "id": "msg-003",
+  "de": "cruiz@periferia-ficticia.com",
+  "para": "contratos@periferia-ficticia.com",
+  "asunto": "Otrosí No. 1 contrato CT-2026-011 Minera Los Andes",
+  "fecha": "2026-08-22T11:05:00-05:00",
+  "cuerpo": "Adjunto el otrosí firmado que amplía plazo y valor del contrato con Minera Los Andes. Favor actualizar el registro. Carlos.",
   "adjuntos": [
-    "contrato.txt"
+    "otrosi.txt"
   ]
 }

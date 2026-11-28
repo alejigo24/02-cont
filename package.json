@@ -1,12 +1,13 @@
 {
-  "name": "reto-02-contratos",
+  "name": "agente-contratos",
   "version": "1.0.0",
-  "description": "",
+  "description": "Agente conversacional de registro de contratos vigentes — reto técnico 02",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "demo": "tsx demo.ts",
     "typecheck": "tsc --noEmit",
+    "prueba:chat": "tsx scripts/prueba-chat.ts",
     "gemini:models": "tsx scripts/gemini-models.ts"
   },
   "keywords": [],
@@ -18,6 +19,7 @@
     "@google/genai": "^3.6.1",
     "@hono/node-server": "^2.1.11",
     "hono": "^4.13.23",
+    "pdf-lib": "^1.17.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "zod": "^4.6.7"

@@ -1,10 +1,11 @@
 {
-  "de": "diana.castro@periferiaitgroup.com",
-  "para": "contratos@periferiaitgroup.com",
-  "asunto": "Cotización servicios cloud - Grupo Éxito Andino",
-  "fecha": "2026-05-28T11:45:00-05:00",
-  "cuerpo": "Les comparto la cotización que enviamos al cliente, para que la tengan en cuenta.",
+  "id": "msg-004",
+  "de": "lgomez@periferia-ficticia.com",
+  "para": "contratos@periferia-ficticia.com",
+  "asunto": "RV: Contrato Clínica San Rafael - Mesa de servicio",
+  "fecha": "2026-08-26T08:30:00-05:00",
+  "cuerpo": "Reenvío por si no lo tienen, es el contrato de la mesa de servicio de la Clínica que firmamos en mayo. Laura.",
   "adjuntos": [
-    "cotizacion.txt"
+    "contrato.txt"
   ]
 }

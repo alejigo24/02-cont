@@ -1,22 +1,17 @@
 [
   {
-    "email": "diana.castro@periferiaitgroup.com",
-    "nombre": "Diana Castro",
-    "region": "Andina"
+    "email": "lgomez@periferia-ficticia.com",
+    "nombre": "Laura Gómez Restrepo",
+    "region": "Colombia"
   },
   {
-    "email": "felipe.morales@periferiaitgroup.com",
-    "nombre": "Felipe Morales",
-    "region": "Caribe"
+    "email": "cruiz@periferia-ficticia.com",
+    "nombre": "Carlos Ruiz Medina",
+    "region": "Andina y Centroamérica"
   },
   {
-    "email": "valentina.rios@periferiaitgroup.com",
-    "nombre": "Valentina Ríos",
-    "region": "Centroamérica"
-  },
-  {
-    "email": "santiago.herrera@periferiaitgroup.com",
-    "nombre": "Santiago Herrera",
-    "region": "Andina"
+    "email": "amolina@periferia-ficticia.com",
+    "nombre": "Andrés Molina Pardo",
+    "region": "Sector público Colombia"
   }
 ]
