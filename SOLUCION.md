@@ -108,6 +108,18 @@ Determinista sobre `contrato.txt` / `otrosi.txt` (`src/domain/extraccion.ts`), u
 | Similitud de objeto por **coeficiente de Dice** sobre bigramas | Embeddings / modelo | Sin dependencias ni costo, determinista; suficiente para "mismo NIT + objeto casi igual". |
 | Sesiones en memoria y maestro en CSV | Base de datos | El PRD lo permite; simplicidad. |
 
+### Dependencias y por qué
+
+| Dependencia | Para qué / alternativa descartada |
+|---|---|
+| `zod` | Obligatorio por el PRD: esquemas de argumentos de herramientas, del paquete/payload y validación antes de ejecutar. |
+| `hono + @hono/node-server` | Servidor HTTP mínimo (≈ 15 kB), tipado, con middleware para el código de acceso y límites; corre igual en Node y Bun. Descartado Express (más pesado, sin tipos nativos) y Next.js (innecesario para una API + HTML plano). |
+| `@google/genai` | SDK oficial de Gemini (proveedor por defecto, tier gratuito): function calling y manejo de errores tipados (429/503) para rotar keys y modelos. |
+| `@anthropic-ai/sdk` | SDK oficial de Claude, proveedor alternativo seleccionable; demuestra que el adaptador `src/llm/` desacopla el proveedor del ciclo. |
+| `tsx + typescript` | Ejecutar TypeScript sin paso de compilación (`npm run dev`, `npm run demo`) y `tsc --noEmit` para verificar tipos en modo estricto. |
+
+Sin base de datos ni frameworks de agentes: el ciclo del agente son ~150 líneas propias en `src/core/agent.ts`, para poder explicar cada línea.
+
 ## 8. Supuestos
 
 - La contraparte es la **primera parte** del contrato (EL CONTRATANTE); Periferia es siempre EL CONTRATISTA.
