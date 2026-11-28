@@ -146,6 +146,7 @@ Sin base de datos ni frameworks de agentes: el ciclo del agente son ~150 líneas
 ## 10. Uso de IA
 
 - **Asistente:** Claude Code (Claude Opus 5.5) como par de programación.
+- **Revisión independiente:** Antigravity (agente de IA de Google) para auditar la calidad del código y el cumplimiento frente al PRD, por separado del asistente que construyó: ejecutó typecheck, `demo.ts`, revisión de fixtures, historial Git y pruebas contra el link desplegado. Sus hallazgos se verificaron uno a uno; los válidos se corrigieron (confirmación explícita más estricta, registro de intentos bloqueados/pendientes, textos del dominio en el front, rutas del módulo, justificación de dependencias, casos borde) y quedan en el historial de commits.
 - **Antes de la prueba** (solo con los PDF de instrucciones): base propia del agente (ciclo, adaptadores LLM, chat, despliegue, protección). Visible en el historial.
 - **Durante la prueba:** se reutilizó el núcleo ya adaptado al PRD en el reto 03 (contrato de herramientas, CA3, topes, log) y se escribieron con la IA la extracción, RN1–RN7, el registro/historial, las alertas, la demo, esta documentación y el módulo.
 - **Descartado:** (1) el clasificador/extractor genérico de la base preparada (no coincidía con el esquema 7.2 ni con RN1–RN7); (2) confirmación por botón que ejecutaba la herramienta (no cumple CA3); (3) que el modelo pudiera sobrescribir cualquier campo al confirmar → solo los campos en revisión; (4) dejar `moneda` en revisión en el contrato marco → se toma de la mención "COP" del texto.
